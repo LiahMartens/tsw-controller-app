@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## v1.23.0
+- Add option to disable MFI on MacOS
+
 ## v1.22.0
 - Security patches
 - Added new set of Saitek X45 profiles ( Author [@RainbowSpaceCat](https://github.com/RainbowSpaceCat) )

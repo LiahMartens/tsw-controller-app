@@ -143,12 +143,15 @@ type App struct {
 func NewApp(
 	appconfig AppConfig,
 ) *App {
-	sdl_manager := sdl_mgr.New()
-
 	program_config := config.LoadProgramConfigFromFile(filepath.Join(appconfig.GlobalConfigDir, "program.json"))
 	if program_config.TSWAPIKeyLocation == "" {
 		program_config.TSWAPIKeyLocation = program_config.AutoDetectTSWAPIKeyLocation()
 	}
+
+	/* apply the MFI setting before SDL gets initialized (only has effect on macOS) */
+	sdl_manager := sdl_mgr.New(sdl_mgr.SDL_Mgr_Opts{
+		DisableMFI: program_config.DisableMFI,
+	})
 
 	return &App{
 		session_id:     uuid.NewString(),
