@@ -15,14 +15,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@capacitor/android": "^8.6.3",
-    "@capacitor/barcode-scanner": "3.1.5",
-    "@capacitor/camera": "^8.2.7",
-    "@capacitor/core": "^8.6.3",
-    "@capacitor/device": "^8.0.3",
-    "@capacitor/preferences": "^8.0.1",
-    "@capacitor/splash-screen": "^8.0.2",
-    "@capacitor/status-bar": "^8.0.4",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/barcode-scanner": "^4.0.0",
+    "@capacitor/camera": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/device": "^9.0.0",
+    "@capacitor/preferences": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.0",
     "@hookform/resolvers": "^7.0.12",
     "@nanostores/react": "^2.0.1",
     "@phosphor-icons/react": "^2.1.10",
@@ -35,7 +35,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.6.3",
+    "@capacitor/cli": "^9.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
