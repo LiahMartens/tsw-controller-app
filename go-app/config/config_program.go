@@ -20,6 +20,7 @@ type Config_ProgramConfig struct {
 	PreferredControlMode      PreferredControlMode `json:"preferred_control_mode,omitempty" validate:"oneof=direct_control sync_control api_control"`
 	Theme                     string               `json:"theme,omitempty" validate:"oneof=system light dark"`
 	AlwaysOnTop               bool                 `json:"always_on_top,omitempty"`
+	DisableMFI                bool                 `json:"disable_mfi,omitempty"`
 }
 
 func NewDefaultProgramConfig() *Config_ProgramConfig {
@@ -27,6 +28,7 @@ func NewDefaultProgramConfig() *Config_ProgramConfig {
 		LastInstalledModVersion:   "",
 		TSWAPIKeyLocation:         "",
 		AlwaysOnTop:               false,
+		DisableMFI:                false,
 		TSWAPISubscriptionIDStart: DEFAULT_TSWAPI_SUBSCRIPTION_ID_START,
 		PreferredControlMode:      DEFAULT_PREFERRED_CONTROL_MODE,
 		Theme:                     DEFAULT_THEME,

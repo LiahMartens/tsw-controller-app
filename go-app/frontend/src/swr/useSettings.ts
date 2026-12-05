@@ -1,6 +1,7 @@
 import useSWR from "swr";
 import {
   GetAlwaysOnTop,
+  GetDisableMFI,
   GetPreferredControlMode,
   GetTheme,
   GetTSWAPIKeyLocation,
@@ -16,6 +17,7 @@ export const useSettings = () => {
         | "sync_control"
         | "api_control",
       alwaysOnTop: await GetAlwaysOnTop(),
+      disableMFI: await GetDisableMFI(),
       theme: (await GetTheme()) as "system" | "light" | "dark",
     }),
     { suspense: true, revalidateOnMount: true },

@@ -46,6 +46,20 @@ func (a *App) SetAlwaysOnTop(enabled bool) {
 	a.program_config.Save(filepath.Join(a.config.GlobalConfigDir, "program.json"))
 }
 
+func (a *App) GetDisableMFI() bool {
+	return a.program_config.DisableMFI
+}
+
+/*
+Disables the MFI (Apple GameController.framework) joystick backend on macOS.
+Takes effect on the next app start since SDL can only be initialized once.
+*/
+func (a *App) SetDisableMFI(enabled bool) {
+	a.program_config.DisableMFI = enabled
+	a.sdl_manager.Opts.DisableMFI = enabled
+	a.program_config.Save(filepath.Join(a.config.GlobalConfigDir, "program.json"))
+}
+
 func (a *App) GetTheme() string {
 	return a.program_config.Theme
 }

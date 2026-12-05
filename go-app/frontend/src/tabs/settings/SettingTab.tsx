@@ -4,6 +4,7 @@ import {
   SetPreferredControlMode,
   SetTSWAPIKeyLocation,
   SetAlwaysOnTop,
+  SetDisableMFI,
   SetTheme,
   SelectCommAPIKeyFile,
   InstallUdevRules,
@@ -17,6 +18,7 @@ type FormValues = {
   tswApiKeyLocation: string;
   preferredControlMode: "direct_control" | "sync_control" | "api_control";
   alwaysOnTop: boolean;
+  disableMFI: boolean;
   theme: "system" | "light" | "dark";
 };
 
@@ -33,6 +35,11 @@ export const SettingsTab = () => {
   const shouldShowUdevInstallPrompt = useMemo(
     () => environment.platform === "linux",
     [environment, controllers],
+  );
+
+  const isMacOS = useMemo(
+    () => environment.platform === "darwin",
+    [environment],
   );
 
   const handleSelectCommAPIKey = () => {
@@ -63,6 +70,7 @@ export const SettingsTab = () => {
 
   const handleSubmitSuccess = async (values: FormValues) => {
     const promises: Promise<void>[] = [];
+    let restartRequired = false;
     if (values.theme !== currentSettings.theme) {
       updateTheme(values.theme);
       promises.push(SetTheme(values.theme));
@@ -83,11 +91,21 @@ export const SettingsTab = () => {
       promises.push(SetAlwaysOnTop(values.alwaysOnTop));
     }
 
+    if (values.disableMFI !== currentSettings.disableMFI) {
+      restartRequired = true;
+      promises.push(SetDisableMFI(values.disableMFI));
+    }
+
     if (promises.length) {
       Promise.all(promises).then(() => {
         reset(values);
         mutateSettings(values);
-        alert("Saved settings", "success");
+        alert(
+          restartRequired
+            ? "Saved settings — restart the app for the MFI change to take effect"
+            : "Saved settings",
+          "success",
+        );
       });
     }
   };
@@ -150,7 +168,7 @@ export const SettingsTab = () => {
       </fieldset>
       <fieldset className="fieldset bg-base-100 border-base-300 rounded-box border p-4 w-full">
         <legend className="fieldset-legend">Other options</legend>
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-4">
           <label className="label">
             <input
               type="checkbox"
@@ -159,6 +177,24 @@ export const SettingsTab = () => {
             />
             Always on top
           </label>
+          {isMacOS && (
+            <div>
+              <label className="label">
+                <input
+                  type="checkbox"
+                  className="checkbox"
+                  {...register("disableMFI")}
+                />
+                Disable MFI (macOS)
+              </label>
+              <p className="fieldset-label whitespace-normal">
+                Disables Apple&apos;s GameController framework (MFI) so SDL
+                falls back to the HID backend. Enable this if your controller
+                is not detected on macOS. A restart is required for the change
+                to take effect.
+              </p>
+            </div>
+          )}
         </div>
       </fieldset>
 

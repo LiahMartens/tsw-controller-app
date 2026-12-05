@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha1"
 	"fmt"
+	"os"
 	"runtime"
 	"strings"
 	"sync"
@@ -70,18 +71,29 @@ type SDLMgr_Joystick struct {
 	HIDDevice        ISDLMgr_HIDDevice
 }
 
+/* options for configuring the SDL manager;
+   must be set before the manager is initialized to take effect */
+type SDL_Mgr_Opts struct {
+	/* DisableMFI disables the MFI (Apple GameController.framework) joystick backend on macOS;
+	   SDL then falls back to the HIDAPI/HID backends */
+	DisableMFI bool
+}
+
 type SDLMgr struct {
 	Initialized bool
 	Timestamp   time.Time
+
+	Opts SDL_Mgr_Opts
 
 	joydevices_mutex sync.Mutex
 	joydevices       map[sdl.JoystickID]*SDLMgr_Joystick
 }
 
-func New() *SDLMgr {
+func New(opts SDL_Mgr_Opts) *SDLMgr {
 	return &SDLMgr{
 		Initialized:      false,
 		Timestamp:        time.Now(),
+		Opts:             opts,
 		joydevices_mutex: sync.Mutex{},
 		joydevices:       map[sdl.JoystickID]*SDLMgr_Joystick{},
 	}
@@ -296,6 +308,13 @@ func (mgr *SDLMgr) PanicInit() bool {
 		/* try to initialize if not already initialized */
 		sdl.SetJoystickEventsEnabled(true)
 		sdl.SetHint(sdl.HINT_JOYSTICK_HIDAPI, "1")
+		if runtime.GOOS == "darwin" && mgr.Opts.DisableMFI {
+			/* disable the MFI (GameController.framework) backend on macOS so SDL
+			   falls back to the HIDAPI/HID backends; some controllers are only
+			   detected correctly without MFI */
+			os.Setenv("SDL_JOYSTICK_MFI", "0")
+			sdl.SetHint(sdl.HINT_JOYSTICK_MFI, "0")
+		}
 		sdl.SetHint(sdl.HINT_JOYSTICK_RAWINPUT, "1")
 		sdl.SetHint(sdl.HINT_JOYSTICK_WGI, "1")
 		sdl.SetHint(sdl.HINT_XINPUT_ENABLED, "0")

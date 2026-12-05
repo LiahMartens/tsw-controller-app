@@ -16,6 +16,8 @@ export function GetControllerConfiguration(arg1:string):Promise<main.Interop_Con
 
 export function GetControllers():Promise<Array<main.Interop_GenericController>>;
 
+export function GetDisableMFI():Promise<boolean>;
+
 export function GetLastInstalledModVersion():Promise<string>;
 
 export function GetLatestReleaseVersion():Promise<string>;
@@ -79,6 +81,8 @@ export function SelectCommAPIKeyFile():Promise<string>;
 export function SelectProfile(arg1:string,arg2:string):Promise<void>;
 
 export function SetAlwaysOnTop(arg1:boolean):Promise<void>;
+
+export function SetDisableMFI(arg1:boolean):Promise<void>;
 
 export function SetLastInstalledModVersion(arg1:string):Promise<void>;
 

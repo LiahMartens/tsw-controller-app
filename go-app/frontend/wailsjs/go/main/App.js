@@ -30,6 +30,10 @@ export function GetControllers() {
   return window['go']['main']['App']['GetControllers']();
 }
 
+export function GetDisableMFI() {
+  return window['go']['main']['App']['GetDisableMFI']();
+}
+
 export function GetLastInstalledModVersion() {
   return window['go']['main']['App']['GetLastInstalledModVersion']();
 }
@@ -156,6 +160,10 @@ export function SelectProfile(arg1, arg2) {
 
 export function SetAlwaysOnTop(arg1) {
   return window['go']['main']['App']['SetAlwaysOnTop'](arg1);
+}
+
+export function SetDisableMFI(arg1) {
+  return window['go']['main']['App']['SetDisableMFI'](arg1);
 }
 
 export function SetLastInstalledModVersion(arg1) {
