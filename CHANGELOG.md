@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v1.24.0
+- Upgrade capacitor to v9
+- Add port note
+
 ## v1.23.0
 - Add option to disable MFI on MacOS
 
