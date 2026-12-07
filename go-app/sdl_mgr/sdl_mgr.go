@@ -71,8 +71,11 @@ type SDLMgr_Joystick struct {
 	HIDDevice        ISDLMgr_HIDDevice
 }
 
-/* options for configuring the SDL manager;
-   must be set before the manager is initialized to take effect */
+/*
+options for configuring the SDL manager;
+
+	must be set before the manager is initialized to take effect
+*/
 type SDL_Mgr_Opts struct {
 	/* DisableMFI disables the MFI (Apple GameController.framework) joystick backend on macOS;
 	   SDL then falls back to the HIDAPI/HID backends */
@@ -308,7 +311,7 @@ func (mgr *SDLMgr) PanicInit() bool {
 		/* try to initialize if not already initialized */
 		sdl.SetJoystickEventsEnabled(true)
 		sdl.SetHint(sdl.HINT_JOYSTICK_HIDAPI, "1")
-		if runtime.GOOS == "darwin" && mgr.Opts.DisableMFI {
+		if mgr.Opts.DisableMFI {
 			/* disable the MFI (GameController.framework) backend on macOS so SDL
 			   falls back to the HIDAPI/HID backends; some controllers are only
 			   detected correctly without MFI */

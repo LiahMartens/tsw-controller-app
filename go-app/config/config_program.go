@@ -14,7 +14,7 @@ const DEFAULT_PREFERRED_CONTROL_MODE = PreferredControlMode_DirectControl
 const DEFAULT_THEME = "system"
 
 type Config_ProgramConfig struct {
-	LastInstalledModVersion   string               `json:"last_instalaled_mod_version,omitempty" validate:"semver"`
+	LastInstalledModVersion   string               `json:"last_instalaled_mod_version,omitempty" validate:"omitempty,semver"`
 	TSWAPIKeyLocation         string               `json:"tsw_api_key_location,omitempty"`
 	TSWAPISubscriptionIDStart int                  `json:"tsw_api_subscription_id_start,omitempty" validate:"gte=1"`
 	PreferredControlMode      PreferredControlMode `json:"preferred_control_mode,omitempty" validate:"oneof=direct_control sync_control api_control"`
