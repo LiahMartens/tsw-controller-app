@@ -148,9 +148,11 @@ func NewApp(
 		program_config.TSWAPIKeyLocation = program_config.AutoDetectTSWAPIKeyLocation()
 	}
 
-	/* apply the MFI setting before SDL gets initialized (only has effect on macOS) */
+	/* apply the joystick backend settings before SDL gets initialized (MFI is macOS
+	   only; RAWINPUT is Windows only) */
 	sdl_manager := sdl_mgr.New(sdl_mgr.SDL_Mgr_Opts{
-		DisableMFI: program_config.DisableMFI,
+		DisableMFI:      program_config.DisableMFI,
+		DisableRawInput: program_config.DisableRawInput,
 	})
 
 	return &App{

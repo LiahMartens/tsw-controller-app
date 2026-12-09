@@ -5,6 +5,7 @@ import {
   SetTSWAPIKeyLocation,
   SetAlwaysOnTop,
   SetDisableMFI,
+  SetDisableRawInput,
   SetTheme,
   SelectCommAPIKeyFile,
   InstallUdevRules,
@@ -19,6 +20,7 @@ type FormValues = {
   preferredControlMode: "direct_control" | "sync_control" | "api_control";
   alwaysOnTop: boolean;
   disableMFI: boolean;
+  disableRawInput: boolean;
   theme: "system" | "light" | "dark";
 };
 
@@ -39,6 +41,11 @@ export const SettingsTab = () => {
 
   const isMacOS = useMemo(
     () => environment.platform === "darwin",
+    [environment],
+  );
+
+  const isWindows = useMemo(
+    () => environment.platform === "windows",
     [environment],
   );
 
@@ -96,13 +103,18 @@ export const SettingsTab = () => {
       promises.push(SetDisableMFI(values.disableMFI));
     }
 
+    if (values.disableRawInput !== currentSettings.disableRawInput) {
+      restartRequired = true;
+      promises.push(SetDisableRawInput(values.disableRawInput));
+    }
+
     if (promises.length) {
       Promise.all(promises).then(() => {
         reset(values);
         mutateSettings(values);
         alert(
           restartRequired
-            ? "Saved settings — restart the app for the MFI change to take effect"
+            ? "Saved settings — restart the app for the joystick backend change to take effect"
             : "Saved settings",
           "success",
         );
@@ -191,7 +203,28 @@ export const SettingsTab = () => {
                 Disables Apple&apos;s GameController framework (MFI) so SDL
                 falls back to the HID backend. Enable this if your controller
                 is not detected on macOS. A restart is required for the change
-                to take effect.
+                to take effect. Note: changing this may reset controller
+                calibrations.
+              </p>
+            </div>
+          )}
+          {isWindows && (
+            <div>
+              <label className="label">
+                <input
+                  type="checkbox"
+                  className="checkbox"
+                  {...register("disableRawInput")}
+                />
+                Disable RawInput (Windows)
+              </label>
+              <p className="fieldset-label whitespace-normal">
+                Disables SDL&apos;s RawInput joystick backend so SDL falls back
+                to the Windows.Gaming.Input backend. Enable this if some
+                controls (e.g. tri-state mode switches on some Saitek or
+                Logitech devices) are reported as axes instead of buttons. A
+                restart is required for the change to take effect. Note:
+                changing this may reset controller calibrations.
               </p>
             </div>
           )}

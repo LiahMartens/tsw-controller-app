@@ -2,6 +2,7 @@ import useSWR from "swr";
 import {
   GetAlwaysOnTop,
   GetDisableMFI,
+  GetDisableRawInput,
   GetPreferredControlMode,
   GetTheme,
   GetTSWAPIKeyLocation,
@@ -18,6 +19,7 @@ export const useSettings = () => {
         | "api_control",
       alwaysOnTop: await GetAlwaysOnTop(),
       disableMFI: await GetDisableMFI(),
+      disableRawInput: await GetDisableRawInput(),
       theme: (await GetTheme()) as "system" | "light" | "dark",
     }),
     { suspense: true, revalidateOnMount: true },

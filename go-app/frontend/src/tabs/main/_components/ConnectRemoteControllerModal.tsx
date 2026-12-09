@@ -69,6 +69,13 @@ const ConnectRemoteControllerModalContent = () => {
         </div>
         <div className="alert mt-2">
           <span>
+            If the connection fails, make sure your firewall allows at least
+            one port between 63241 and 63243 — the app server binds the first
+            available port in that range.
+          </span>
+        </div>
+        <div className="alert mt-2">
+          <span>
             Don't know how to set-up a virtual controller? Follow the{" "}
             <button className="link" onClick={handleOpenGuideLink}>
               online guide

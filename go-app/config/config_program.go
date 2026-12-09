@@ -14,13 +14,14 @@ const DEFAULT_PREFERRED_CONTROL_MODE = PreferredControlMode_DirectControl
 const DEFAULT_THEME = "system"
 
 type Config_ProgramConfig struct {
-	LastInstalledModVersion   string               `json:"last_instalaled_mod_version,omitempty" validate:"semver"`
+	LastInstalledModVersion   string               `json:"last_instalaled_mod_version,omitempty" validate:"omitempty,semver"`
 	TSWAPIKeyLocation         string               `json:"tsw_api_key_location,omitempty"`
 	TSWAPISubscriptionIDStart int                  `json:"tsw_api_subscription_id_start,omitempty" validate:"gte=1"`
 	PreferredControlMode      PreferredControlMode `json:"preferred_control_mode,omitempty" validate:"oneof=direct_control sync_control api_control"`
 	Theme                     string               `json:"theme,omitempty" validate:"oneof=system light dark"`
 	AlwaysOnTop               bool                 `json:"always_on_top,omitempty"`
 	DisableMFI                bool                 `json:"disable_mfi,omitempty"`
+	DisableRawInput           bool                 `json:"disable_raw_input,omitempty"`
 }
 
 func NewDefaultProgramConfig() *Config_ProgramConfig {
@@ -29,6 +30,7 @@ func NewDefaultProgramConfig() *Config_ProgramConfig {
 		TSWAPIKeyLocation:         "",
 		AlwaysOnTop:               false,
 		DisableMFI:                false,
+		DisableRawInput:           false,
 		TSWAPISubscriptionIDStart: DEFAULT_TSWAPI_SUBSCRIPTION_ID_START,
 		PreferredControlMode:      DEFAULT_PREFERRED_CONTROL_MODE,
 		Theme:                     DEFAULT_THEME,

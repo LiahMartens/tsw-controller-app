@@ -71,12 +71,20 @@ type SDLMgr_Joystick struct {
 	HIDDevice        ISDLMgr_HIDDevice
 }
 
-/* options for configuring the SDL manager;
-   must be set before the manager is initialized to take effect */
+/*
+options for configuring the SDL manager;
+
+	must be set before the manager is initialized to take effect
+*/
 type SDL_Mgr_Opts struct {
 	/* DisableMFI disables the MFI (Apple GameController.framework) joystick backend on macOS;
 	   SDL then falls back to the HIDAPI/HID backends */
 	DisableMFI bool
+	/* DisableRawInput disables the RAWINPUT joystick backend on Windows; SDL then
+	   falls back to the Windows.Gaming.Input (WGI) backend which reports devices the
+	   same way the Windows joystick driver does (e.g. some Saitek/Logitech tri-state
+	   mode switches are reported as buttons instead of raw analog axes) */
+	DisableRawInput bool
 }
 
 type SDLMgr struct {
@@ -308,14 +316,23 @@ func (mgr *SDLMgr) PanicInit() bool {
 		/* try to initialize if not already initialized */
 		sdl.SetJoystickEventsEnabled(true)
 		sdl.SetHint(sdl.HINT_JOYSTICK_HIDAPI, "1")
-		if runtime.GOOS == "darwin" && mgr.Opts.DisableMFI {
+		if mgr.Opts.DisableMFI {
 			/* disable the MFI (GameController.framework) backend on macOS so SDL
 			   falls back to the HIDAPI/HID backends; some controllers are only
 			   detected correctly without MFI */
 			os.Setenv("SDL_JOYSTICK_MFI", "0")
 			sdl.SetHint(sdl.HINT_JOYSTICK_MFI, "0")
 		}
-		sdl.SetHint(sdl.HINT_JOYSTICK_RAWINPUT, "1")
+		if mgr.Opts.DisableRawInput {
+			/* disable the RAWINPUT backend on Windows so SDL falls back to the
+			   Windows.Gaming.Input (WGI) backend; DirectInput is disabled as well so
+			   that WGI gets the first chance at claiming the device */
+			os.Setenv("SDL_JOYSTICK_RAWINPUT", "0")
+			sdl.SetHint(sdl.HINT_JOYSTICK_RAWINPUT, "0")
+			sdl.SetHint(sdl.HINT_JOYSTICK_DIRECTINPUT, "0")
+		} else {
+			sdl.SetHint(sdl.HINT_JOYSTICK_RAWINPUT, "1")
+		}
 		sdl.SetHint(sdl.HINT_JOYSTICK_WGI, "1")
 		sdl.SetHint(sdl.HINT_XINPUT_ENABLED, "0")
 		sdl.SetHint(sdl.HINT_HIDAPI_ENUMERATE_ONLY_CONTROLLERS, "0")
