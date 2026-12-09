@@ -4,6 +4,7 @@
 - Upgrade capacitor to v9
 - Add port note
 - Fix config loading
+- Add option to disable the RawInput joystick backend on Windows so SDL falls back to Windows.Gaming.Input (fixes tri-state mode switches on some Saitek/Logitech devices being reported as axes - #113)
 
 ## v1.23.0
 - Add option to disable MFI on MacOS

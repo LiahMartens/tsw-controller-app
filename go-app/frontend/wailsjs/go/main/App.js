@@ -34,6 +34,10 @@ export function GetDisableMFI() {
   return window['go']['main']['App']['GetDisableMFI']();
 }
 
+export function GetDisableRawInput() {
+  return window['go']['main']['App']['GetDisableRawInput']();
+}
+
 export function GetLastInstalledModVersion() {
   return window['go']['main']['App']['GetLastInstalledModVersion']();
 }
@@ -164,6 +168,10 @@ export function SetAlwaysOnTop(arg1) {
 
 export function SetDisableMFI(arg1) {
   return window['go']['main']['App']['SetDisableMFI'](arg1);
+}
+
+export function SetDisableRawInput(arg1) {
+  return window['go']['main']['App']['SetDisableRawInput'](arg1);
 }
 
 export function SetLastInstalledModVersion(arg1) {

@@ -60,6 +60,21 @@ func (a *App) SetDisableMFI(enabled bool) {
 	a.program_config.Save(filepath.Join(a.config.GlobalConfigDir, "program.json"))
 }
 
+func (a *App) GetDisableRawInput() bool {
+	return a.program_config.DisableRawInput
+}
+
+/*
+Disables the RAWINPUT joystick backend on Windows so SDL falls back to the
+Windows.Gaming.Input (WGI) backend.
+Takes effect on the next app start since SDL can only be initialized once.
+*/
+func (a *App) SetDisableRawInput(enabled bool) {
+	a.program_config.DisableRawInput = enabled
+	a.sdl_manager.Opts.DisableRawInput = enabled
+	a.program_config.Save(filepath.Join(a.config.GlobalConfigDir, "program.json"))
+}
+
 func (a *App) GetTheme() string {
 	return a.program_config.Theme
 }
